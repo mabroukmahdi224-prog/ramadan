@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Ramadan 🌙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Amiri', serif;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #0b1d3a, #020817);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: gold;
+}
+
+/* ================= Welcome ================= */
+
+#welcome {
+    text-align: center;
+    cursor: pointer;
+    animation: fadeIn 2s;
+}
+
+#welcome h1 {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+}
+
+#welcome p {
+    font-size: 1.3em;
+    color: #ffd700;
+    animation: glowText 2s infinite alternate;
+}
+
+/* ================= Main Ramadan ================= */
+
+#ramadan {
+    display: none;
+    text-align: center;
+    animation: fadeIn 2s;
+    z-index: 10;
+}
+
+/* Moon */
+
+.moon {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    box-shadow: -28px 0 0 gold;
+    margin: 0 auto 25px;
+    animation: floatMoon 4s ease-in-out infinite;
+}
+
+/* Title */
+
+#ramadan h1 {
+    font-size: 2.7em;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px gold;
+}
+
+/* Mosque */
+
+.mosque {
+    font-size: 70px;
+    margin: 20px 0;
+}
+
+/* Message */
+
+.message {
+    font-size: 1.2em;
+    color: #ffeaa7;
+}
+
+/* ================= Lanterns ================= */
+
+.lantern {
+    position: absolute;
+    top: -20px;
+    font-size: 40px;
+    animation: swing 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px gold);
+}
+
+/* ================= Stars ================= */
+
+.star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+/* ================= Animations ================= */
+
+@keyframes fadeIn {
+    from {opacity:0; transform: scale(0.9);}
+    to {opacity:1; transform: scale(1);}
+}
+
+@keyframes glowText {
+    from {text-shadow: 0 0 5px gold;}
+    to {text-shadow: 0 0 20px gold;}
+}
+
+@keyframes floatMoon {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+    100% {transform: translateY(0);}
+}
+
+@keyframes swing {
+    0% {transform: rotate(-5deg);}
+    50% {transform: rotate(5deg);}
+    100% {transform: rotate(-5deg);}
+}
+
+@keyframes twinkle {
+    from {opacity:0.3;}
+    to {opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ============ Welcome ============ -->
+
+<div id="welcome" onclick="startRamadan()">
+    <h1>✨ Hello There ✨</h1>
+    <p>🌙 Click Me 🌙</p>
+</div>
+
+<!-- ============ Ramadan ============ -->
+
+<div id="ramadan">
+
+    <div class="moon"></div>
+
+    <h1>🌙 Happy Ramadan 🌙</h1>
+
+    <div class="mosque">🕌</div>
+
+    <p class="message">
+        May Allah fill your life with Noor, Peace, and Barakah ✨
+    </p>
+
+</div>
+
+<script>
+
+/* Switch Screen */
+function startRamadan() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("ramadan").style.display = "block";
+}
+
+/* Create Stars */
+for(let i=0;i<70;i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random()*100 + "%";
+    star.style.left = Math.random()*100 + "%";
+    star.style.animationDuration = (1+Math.random()*3)+"s";
+    document.body.appendChild(star);
+}
+
+/* Create Lanterns */
+for(let i=0;i<6;i++){
+    let lantern = document.createElement("div");
+    lantern.className = "lantern";
+    lantern.innerHTML = "🏮";
+    lantern.style.left = (10 + i*15) + "%";
+    lantern.style.animationDelay = i + "s";
+    document.body.appendChild(lantern);
+}
+
+</script>
+
+</body>
+</html>
